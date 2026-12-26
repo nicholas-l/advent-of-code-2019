@@ -91,7 +91,7 @@ impl IntCode {
         }
     }
     fn take_output(&mut self) -> Vec<isize> {
-        self.output.drain(..).collect()
+        std::mem::take(&mut self.output)
     }
     fn get_parameter(&self, op: usize, pos: usize) -> isize {
         self.read(self.get_index(op, pos))
